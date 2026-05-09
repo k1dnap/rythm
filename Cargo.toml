@@ -1,0 +1,51 @@
+[package]
+name = "rythm"
+version = "0.1.0"
+edition = "2021"
+description = "A high-performance TUI music player"
+license = "MIT"
+authors = ["rythm contributors"]
+repository = "https://github.com/k1dnap/rythm"
+readme = "README.md"
+keywords = ["music", "player", "tui", "audio"]
+categories = ["command-line-utilities", "multimedia"]
+
+[dependencies]
+# ── Async runtime ──
+tokio = { version = "1", features = ["full"] }
+
+# ── TUI framework ──
+ratatui = "0.29"
+crossterm = "0.28"
+
+# ── Audio decoding & playback ──
+symphonia = { version = "0.5", features = ["mp3", "flac", "wav"] }
+rodio = "0.20"
+
+# ── Spectrum visualiser (FFT) ──
+rustfft = "6"
+
+# ── Concurrency primitives ──
+parking_lot = "0.12"
+
+# ── CLI argument parsing ──
+clap = { version = "4", features = ["derive"] }
+
+# ── Error handling ──
+anyhow = "1"
+thiserror = "2"
+
+# ── Playlist serialization ──
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# ── Logging ──
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# ── File system watching (optional, for dynamic playlist reload) ──
+notify = { version = "6", optional = true }
+
+[features]
+default = []
+watch = ["dep:notify"]
